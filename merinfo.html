@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <!-- importerar ett script från font awesome för att kunna använda ikoner därifrån -->
+    <script
+      src="https://kit.fontawesome.com/7540058e1a.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <!-- header -->
+    <header>
+      <img
+        src="bilder/uggla.jpg"
+        alt="uggleunge med glasögon"
+        height="612"
+        width="612"
+      />
+      <h1>Cineasternas filmklubb</h1>
+    </header>
+
+    <!-- navigering med länkar till de olika sidorna -->
+    <nav>
+      <ul class="sidolankar">
+        <li><a href="index.html">Start</a></li>
+        <li><a href="sokresultat.html">Sökresultat</a></li>
+        <li><a href="merinfo.html">Mer info</a></li>
+        <li><a href="medlemssida.html">Medlemssida</a></li>
+      </ul>
+    </nav>
+
+    <section id="startsida-merinfo">
+      <div class="content">
+        <!-- Sökformulär -->
+        <form class="sokruta" id="merinfo-sokformular">
+          <h2>Sök en film</h2>
+          <input
+            type="text"
+            placeholder="Sök..."
+            name="sokord"
+            class="sokord"
+          />
+          <!-- Knapp för att skicka -->
+          <button type="submit"><i class="fa fa-search"></i></button>
+        </form>
+
+        <article id="merinfo-huvudinnehall">
+          <section id="merinfo-inte-recenserad"></section>
+
+          <div id="inforuta-ingen-vald">
+            <p class="notice">
+              Sök och välj en film för att se detaljerad information.
+            </p>
+          </div>
+
+          <section id="merinfo-recension-finns"></section>
+
+          <section id="inforuta-redan-betyg">
+            <p class="notice">
+              Du har redan recenserat eller betygsatt den här filmen.
+            </p>
+            <!-- Knapp för att ändra betyg -->
+            <button
+              type="button"
+              class="button"
+              id="merinfo-button-revidera-betyg"
+            >
+              Ändra betyg
+            </button>
+          </section>
+        </article>
+
+        <form id="merinfo-pub-formular" class="merinfo-formular">
+          <h2>Recensera den här filmen</h2>
+
+          <div>
+            <div class="namn-och-varning">
+              <div class="namn-falt">
+                <!-- label och ruta för att skriva in namn -->
+                <label for="pub-titel">Recensionstitel</label>
+                <input type="text" id="pub-titel" />
+              </div>
+
+              <div class="varnings-meddelande" id="pub-varnings-meddelande">
+                <p>För en recension måste</p>
+                <p>båda fälten vara ifyllda.</p>
+              </div>
+            </div>
+            <!-- label och flerradig textruta för att skriva recension -->
+            <label for="pub-recension">Din recension</label>
+            <textarea rows="20" id="pub-recension"></textarea>
+          </div>
+
+          <!-- betygsätta -->
+          <div class="kort-betygsattingsmodul">
+            <p class="kort-betygsatt">Ditt betyg på filmen</p>
+            <div className="button-group" id="merinfo-pub-button-group">
+              <button type="button" class="rosta rosta_minus_1">-1</button>
+              <button type="button" class="rosta rosta_1">1</button>
+              <button type="button" class="rosta rosta_2">2</button>
+              <button type="button" class="rosta rosta_3">3</button>
+              <button type="button" class="rosta rosta_4">4</button>
+              <button type="button" class="rosta rosta_5">5</button>
+            </div>
+          </div>
+
+          <!-- Knapp för att skicka ursprungsrecension -->
+          <button type="submit" disabled="true" id="merinfo-button-pub">
+            Publicera
+          </button>
+        </form>
+
+        <form id="merinfo-rev-formular" class="merinfo-formular">
+          <h2>Revidera betyg för den här filmen</h2>
+
+          <div>
+            <div class="namn-och-varning">
+              <div class="namn-falt">
+                <!-- label och ruta för att skriva in namn -->
+                <label for="rev-titel">Recensionstitel</label>
+                <input type="text" id="rev-titel" />
+              </div>
+
+              <div
+                class="varnings-meddelande"
+                id="varnings-meddelande-revidering"
+              >
+                <p>För en recension måste</p>
+                <p>båda fälten vara ifyllda.</p>
+              </div>
+            </div>
+            <!-- label och flerradig textruta för att skriva revidering -->
+            <label for="rev-recension">Din recension</label>
+            <textarea rows="20" id="rev-recension"></textarea>
+          </div>
+
+          <!-- betygsätta -->
+          <div class="kort-betygsattingsmodul">
+            <p class="kort-betygsatt">Ditt betyg på filmen</p>
+            <div className="button-group" id="merinfo-rev-button-group">
+              <button type="button" class="rosta rosta_minus_1">-1</button>
+              <button type="button" class="rosta rosta_1">1</button>
+              <button type="button" class="rosta rosta_2">2</button>
+              <button type="button" class="rosta rosta_3">3</button>
+              <button type="button" class="rosta rosta_4">4</button>
+              <button type="button" class="rosta rosta_5">5</button>
+            </div>
+          </div>
+
+          <!-- Knapp för att skicka revideringsrecension -->
+          <button type="submit" disabled="true" id="merinfo-button-rev">
+            Revidera
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- footer med kontaktuppgifter och bildreferens -->
+    <footer>
+      <div class="footer-kontakt">
+        <div class="footer-ikonochtext">
+          <img src="bilder/telefon.jpg" alt="telefon" width="64" height="64" />
+          <p>073 1112223</p>
+        </div>
+
+        <div class="footer-ikonochtext">
+          <img src="bilder/brev.jpg" alt="brev" width="64" height="64" />
+          <p>info@filmklubb.se</p>
+        </div>
+      </div>
+
+      <!-- separat div för att kunna ange separat stil för sista raden i footern -->
+      <div class="footer-bildreferens">
+        <p>
+          Bilder och ikoner är hämtade från unsplash.com respektive freeicons.io
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="js/merinfo/merinfo.js" defer></script>
+  </body>
+</html>
